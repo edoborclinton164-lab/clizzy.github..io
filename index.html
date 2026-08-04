@@ -1,23 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clinton Edits</title>
   <style>
-    body {
-      background: #0b0b0f;
-      color: white;
-      font-family: Arial;
-      text-align: center;
-      padding-top: 100px;
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:Arial,sans-serif;
+      background:#0b0b0f;
+      color:white;
+      text-align:center;
     }
-    h1 {
-      color: #8b5cf6;
-      font-size: 60px;
+    .hero{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+    h1{
+      font-size:72px;
+      color:#a855f7;
+      text-shadow:0 0 25px #a855f7;
+      margin-bottom:10px;
+    }
+    .subtitle{
+      font-size:22px;
+      color:#ddd;
+      margin-bottom:30px;
+    }
+    .btn{
+      background:#a855f7;
+      color:white;
+      padding:15px 35px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+    section{padding:70px 20px;}
+    .card{
+      background:#151520;
+      padding:25px;
+      margin:15px auto;
+      border-radius:18px;
+      max-width:500px;
     }
   </style>
 </head>
 <body>
-  <h1>CLINTON EDITS</h1>
-  <p>TikTok & Cinematic Video Editor</p>
+
+  <div class="hero">
+    <h1>CLINTON EDITS</h1>
+    <p class="subtitle">TikTok • Anime • Cinematic • Motion Graphics Editor</p>
+    <a href="#services" class="btn">View My Work</a>
+  </div>
+
+  <section id="services">
+    <h2>What I Do</h2>
+
+    <div class="card">
+      <h3>TikTok / Reels Editing</h3>
+      <p>High-retention short-form edits with beat sync, captions, transitions, and cinematic motion blur.</p>
+    </div>
+
+    <div class="card">
+      <h3>Anime / AMV Editing</h3>
+      <p>Velocity edits, Twixtor effects, impact shakes, and cinematic anime sequences.</p>
+    </div>
+
+    <div class="card">
+      <h3>Motion Graphics</h3>
+      <p>After Effects text animation, intro sequences, and professional social media graphics.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>TikTok: @clintonedits</p>
+    <p>Instagram: @clintonedits</p>
+    <p>Discord: clinton.edits</p>
+  </section>
+
 </body>
 </html>

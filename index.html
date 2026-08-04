@@ -2,274 +2,402 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Clinton Edits | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinton Edits | Liquid Glass Portfolio</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
-      background: #f5f7fb;
-      color: #111827;
-      overflow-x: hidden;
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+      background:
+        radial-gradient(circle at top,#dff4ff 0%,#f6fbff 35%,#eef7ff 70%,#e6f3ff 100%);
+      color:#071326;
+      overflow-x:hidden;
+      min-height:100vh;
     }
 
-    /* NAVBAR */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      backdrop-filter: blur(12px);
-      background: rgba(255,255,255,0.7);
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-      z-index: 1000;
+    /* Floating liquid blobs */
+    .blob{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:.45;
+      z-index:-1;
+      animation:float 10s ease-in-out infinite;
     }
 
-    nav h1 {
-      color: #2563eb;
-      font-size: 22px;
+    .blob1{
+      width:420px;
+      height:420px;
+      background:#4da3ff;
+      top:-120px;
+      left:-120px;
     }
 
-    nav a {
-      text-decoration: none;
-      color: #374151;
-      margin-left: 24px;
-      font-weight: 500;
+    .blob2{
+      width:360px;
+      height:360px;
+      background:#9ed8ff;
+      bottom:-120px;
+      right:-80px;
+      animation-delay:2s;
     }
 
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 140px 20px 80px;
-      background: radial-gradient(circle at top, #dbeafe 0%, #f5f7fb 55%, #eef4ff 100%);
-      position: relative;
+    @keyframes float{
+      0%,100%{transform:translateY(0px) translateX(0px);}
+      50%{transform:translateY(-24px) translateX(18px);}
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      background: rgba(37, 99, 235, 0.12);
-      border-radius: 50%;
-      filter: blur(90px);
-      top: 80px;
-      left: 50%;
-      transform: translateX(-50%);
+    /* Liquid glass base */
+    .liquid{
+      background:rgba(255,255,255,.16);
+      backdrop-filter:blur(22px) saturate(180%);
+      -webkit-backdrop-filter:blur(22px) saturate(180%);
+      border:1px solid rgba(255,255,255,.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.45),
+        0 18px 45px rgba(37,99,235,.10);
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
     }
 
-    .hero img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: 0 12px 40px rgba(37,99,235,0.18);
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 1;
+    .liquid:hover{
+      transform:scale(1.03);
+      background:rgba(255,255,255,.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),
+        0 26px 60px rgba(37,99,235,.16);
     }
 
-    .hero h2 {
-      font-size: clamp(48px, 8vw, 84px);
-      line-height: 1;
-      margin-bottom: 16px;
-      color: #0f172a;
-      position: relative;
-      z-index: 1;
+    /* Navbar */
+    nav{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(92%,1080px);
+      padding:14px 24px;
+      border-radius:999px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
     }
 
-    .hero p {
-      font-size: 20px;
-      color: #475569;
-      max-width: 720px;
-      line-height: 1.7;
-      margin-bottom: 36px;
-      position: relative;
-      z-index: 1;
+    nav h1{
+      font-size:18px;
+      color:#2563eb;
+      letter-spacing:.5px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 32px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
-      text-decoration: none;
-      border-radius: 999px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(37,99,235,0.25);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
-      z-index: 1;
+    nav .links{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
     }
 
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(37,99,235,0.3);
+    nav a{
+      text-decoration:none;
+      color:#0f172a;
+      font-size:14px;
+      font-weight:600;
+      transition:transform .25s ease,color .25s ease;
     }
 
-    /* SECTIONS */
-    section {
-      padding: 100px 24px;
+    nav a:hover{
+      color:#2563eb;
+      transform:scale(1.08);
     }
 
-    .container {
-      max-width: 1200px;
-      margin: auto;
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:140px 20px 100px;
     }
 
-    .section-title {
-      font-size: 42px;
-      text-align: center;
-      margin-bottom: 18px;
-      color: #0f172a;
+    .hero-card{
+      width:min(100%,1120px);
+      padding:70px 48px;
+      border-radius:42px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
     }
 
-    .section-subtitle {
-      text-align: center;
-      color: #64748b;
-      max-width: 720px;
-      margin: 0 auto 56px;
-      line-height: 1.7;
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),transparent 28%),
+        radial-gradient(circle at 70% 70%,rgba(59,130,246,.20),transparent 32%);
+      animation:shine 12s linear infinite;
     }
 
-    /* ABOUT */
-    .about-card {
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(18px);
-      border-radius: 28px;
-      padding: 42px;
-      box-shadow: 0 20px 45px rgba(15,23,42,0.08);
-      line-height: 1.8;
-      color: #334155;
+    @keyframes shine{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
     }
 
-    /* VIDEO GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
+    .profile{
+      position:relative;
+      width:140px;
+      height:140px;
+      margin:0 auto 26px;
+      border-radius:50%;
+      padding:4px;
+      background:linear-gradient(135deg,#ffffff,#93c5fd,#ffffff);
+      box-shadow:0 18px 45px rgba(37,99,235,.18);
     }
 
-    .video-card {
-      background: rgba(255,255,255,0.92);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 16px 38px rgba(15,23,42,0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .profile img{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      object-fit:cover;
+      background:#e5eefb;
     }
 
-    .video-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 52px rgba(15,23,42,0.12);
+    .hero h2{
+      position:relative;
+      font-size:clamp(46px,8vw,88px);
+      line-height:.95;
+      margin-bottom:18px;
+      color:#061121;
+      letter-spacing:-2px;
     }
 
-    .video-card video {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;background: #0f172a;
-      display: block;
+    .hero p{
+      position:relative;
+      max-width:760px;
+      margin:0 auto 34px;
+      color:#334155;
+      font-size:20px;
+      line-height:1.75;
     }
 
-    .video-content {
-      padding: 22px;
+    .cta{position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px 34px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:700;
+      color:white;
+      background:linear-gradient(135deg,#2563eb,#60a5fa);
+      box-shadow:0 16px 38px rgba(37,99,235,.24);
+      transition:transform .3s ease,box-shadow .3s ease;
     }
 
-    .video-content h3 {
-      margin-bottom: 10px;
-      color: #0f172a;
+    .cta:hover{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 22px 50px rgba(37,99,235,.30);
     }
 
-    .video-content p {
-      color: #64748b;
-      line-height: 1.6;
+    /* Sections */
+    section{
+      padding:100px 20px;
     }
 
-    /* SKILLS */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
+    .container{
+      width:min(1120px,100%);
+      margin:0 auto;
     }
 
-    .skill {
-      background: rgba(255,255,255,0.92);
-      padding: 26px 20px;
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(15,23,42,0.06);
-      color: #0f172a;
-      font-weight: 600;
+    .section-title{
+      font-size:44px;
+      text-align:center;
+      margin-bottom:14px;
+      color:#071326;
+      letter-spacing:-1px;
     }
 
-    /* CONTACT */
-    .contact {
-      background: linear-gradient(135deg, #2563eb, #1e40af);
-      color: white;
-      border-radius: 34px;
-      padding: 56px 28px;
-      text-align: center;
-      box-shadow: 0 24px 50px rgba(37,99,235,0.22);
+    .section-subtitle{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 56px;
+      color:#475569;
+      line-height:1.8;
+      font-size:17px;
     }
 
-    .contact h2 {
-      font-size: 38px;
-      margin-bottom: 18px;
+    /* About */
+    .about-card{
+      padding:42px;
+      border-radius:34px;
+      color:#1e293b;
+      line-height:1.9;
+      font-size:17px;
     }
 
-    .contact p {
-      margin: 10px 0;
-      font-size: 18px;
+    /* Stats */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:22px;
+      margin-top:40px;
     }
 
-    footer {
-      text-align: center;
-      padding: 36px 20px 48px;
-      color: #64748b;
-      font-size: 14px;
+    .stat{
+      padding:28px 22px;
+      border-radius:28px;
+      text-align:center;
     }
 
-    @media (max-width: 768px) {
-      nav {
-        padding: 16px 20px;
+    .stat h3{
+      font-size:34px;
+      color:#2563eb;
+      margin-bottom:8px;
+    }
+
+    .stat p{
+      color:#475569;
+      font-size:15px;
+    }
+
+    /* Video cards */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:28px;
+    }
+
+    .video-card{
+      border-radius:32px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .video-card video{
+      width:100%;
+      aspect-ratio:9/16;
+      object-fit:cover;
+      display:block;
+      background:#071326;
+    }
+
+    .video-content{
+      padding:24px;
+    }
+
+    .video-content h3{
+      margin-bottom:10px;
+      color:#071326;
+      font-size:22px;
+    }
+
+    .video-content p{
+      color:#475569;
+      line-height:1.7;
+    }
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+    }
+
+    .skill{
+      padding:26px 20px;
+      border-radius:26px;
+      text-align:center;
+      font-weight:700;
+      color:#0f172a;
+    }
+
+    /* Contact */
+    .contact-card{
+      padding:54px 28px;
+      border-radius:38px;
+      text-align:center;
+    }
+
+    .contact-card h2{
+      font-size:38px;
+      margin-bottom:18px;
+      color:#071326;
+    }
+
+    .contact-card p{
+      color:#334155;
+      margin:10px 0;
+      font-size:17px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:16px;
+      margin-top:26px;
+    }
+
+    .social{
+      padding:14px 22px;
+      border-radius:999px;
+      text-decoration:none;
+      color:#0f172a;
+      font-weight:700;
+      transition:transform .25s ease;
+    }
+
+    .social:hover{
+      transform:scale(1.08);
+    }
+
+    footer{
+      text-align:center;
+      padding:34px 20px 46px;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    @media (max-width:768px){
+      nav{
+        padding:12px 18px;
       }
 
-      nav a {
-        margin-left: 14px;
-        font-size: 14px;
+      nav .links{
+        gap:12px;
       }
 
-      .hero p {
-        font-size: 18px;
+      .hero-card{
+        padding:54px 24px;
+        border-radius:32px;
       }
 
-      .about-card {
-        padding: 30px;
+      .hero p{
+        font-size:18px;
+      }
+
+      .about-card{
+        padding:28px;
       }
     }
   </style>
 </head>
 <body>
 
-  <nav>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <nav class="liquid">
     <h1>CLINTON EDITS</h1>
-    <div>
+
+    <div class="links">
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
@@ -277,106 +405,187 @@
   </nav>
 
   <section class="hero">
-    <img src="profile.jpg" alt="Clinton profile">
-    <h2>Cinematic TikTok<br>& Motion Editor</h2>
-    <p>
-      Professional short-form editor creating high-retention TikTok, anime, cinematic,
-      and motion-graphics content with an Apple-inspired visual style and smooth storytelling.
-    </p>
-    <a href="#work" class="btn">View My Work</a>
+    <div class="hero-card liquid">
+
+      <div class="profile">
+        <img src="profile.jpg" alt="Clinton profile">
+      </div>
+
+      <h2>Liquid Glass<br>Motion Editor</h2>
+
+      <p>Apple-inspired TikTok and cinematic video editor creating high-retention
+        short-form content, anime edits, velocity edits, and premium motion graphics
+        with a modern liquid-mirror visual style.
+      </p>
+
+      <a href="#work" class="cta">Watch My Edits</a>
+
+    </div>
   </section>
 
   <section id="about">
     <div class="container">
+
       <h2 class="section-title">About Me</h2>
+
       <p class="section-subtitle">
-        A modern editing portfolio inspired by Apple Motion, Framer, and cinematic creator websites.
+        A clean Apple Liquid Glass portfolio designed for TikTok, cinematic reels,
+        anime edits, and premium motion-design presentation.
       </p>
 
-      <div class="about-card">
-        I’m <strong>Clinton</strong>, a TikTok and cinematic video editor from Nigeria focused on
-        anime edits, velocity editing, motion graphics, color grading, and premium short-form content.
-        I use <strong>After Effects, Topaz Video AI, and professional motion workflows</strong> to create
-        clean, engaging, and visually polished videos optimized for watch time and social-media performance.
+      <div class="about-card liquid">
+        I’m <strong>Clinton</strong>, a TikTok and cinematic editor from Nigeria focused on
+        <strong>After Effects motion graphics, anime / AMV edits, velocity editing, color grading,
+        and premium short-form storytelling</strong>.
+
+        This portfolio is built around Apple’s newest <strong>Liquid Glass / Liquid Mirror</strong>
+        design language, where translucent water-like surfaces blur the background and gently
+        magnify when selected to create a smooth futuristic motion experience.
       </div>
+
+      <div class="stats">
+
+        <div class="stat liquid">
+          <h3>50+</h3>
+          <p>Edits Created</p>
+        </div>
+
+        <div class="stat liquid">
+          <h3>100K+</h3>
+          <p>Views Reached</p>
+        </div>
+
+        <div class="stat liquid">
+          <h3>24h</h3>
+          <p>Fast Delivery</p>
+        </div>
+
+      </div>
+
     </div>
   </section>
 
   <section id="work">
     <div class="container">
+
       <h2 class="section-title">Featured Edits</h2>
+
       <p class="section-subtitle">
-        Upload your MP4 edits into the repository and they will appear here as playable previews.
+        Upload your MP4 files into the GitHub repository using the names
+        <strong>edit1.mp4</strong>, <strong>edit2.mp4</strong>, and <strong>edit3.mp4</strong>.
       </p>
 
       <div class="grid">
 
-        <div class="video-card">
-          <video controls poster="thumb1.jpg">
+        <div class="video-card liquid">
+          <video autoplay muted loop playsinline poster="thumb1.jpg">
             <source src="edit1.mp4" type="video/mp4">
           </video>
+
           <div class="video-content">
             <h3>JJK Velocity Edit</h3>
-            <p>High-energy anime edit with cinematic transitions, velocity, motion blur, and beat-synced impacts.</p>
+            <p>
+              High-energy anime edit with cinematic transitions, velocity motion,
+              impact shakes, and beat-synced storytelling.
+            </p>
           </div>
         </div>
 
-        <div class="video-card">
-          <video controls poster="thumb2.jpg">
+        <div class="video-card liquid">
+          <video autoplay muted loop playsinline poster="thumb2.jpg">
             <source src="edit2.mp4" type="video/mp4">
           </video>
+
           <div class="video-content">
-            <h3>Cinematic TikTok Edit</h3>
-            <p>Smooth cinematic storytelling with color grading, soft motion, and premium short-form pacing.</p>
+            <h3>Cinematic TikTok Reel</h3>
+            <p>
+              Smooth cinematic pacing with soft motion blur, clean typography,
+              and premium blue-and-white visual grading.
+            </p>
           </div>
         </div>
 
-        <div class="video-card">
-          <video controls poster="thumb3.jpg">
+        <div class="video-card liquid">
+          <video autoplay muted loop playsinline poster="thumb3.jpg">
             <source src="edit3.mp4" type="video/mp4">
           </video>
+
           <div class="video-content">
-            <h3>Motion Graphics Showcase</h3><p>Apple-style typography, glowing transitions, clean UI motion, and modern visual effects built in After Effects.</p>
+            <h3>Motion Graphics Showcase</h3>
+            <p>
+              Apple-style typography animation, glowing liquid transitions,
+              and modern UI-inspired motion graphics created in After Effects.
+            </p>
           </div>
         </div>
 
       </div>
+
     </div>
   </section>
 
   <section>
     <div class="container">
+
       <h2 class="section-title">Creative Stack</h2>
+
       <p class="section-subtitle">
-        Tools and workflows I use to create professional TikTok and cinematic edits.
+        The tools and workflows I use to create professional TikTok and cinematic edits.
       </p>
 
       <div class="skills">
-        <div class="skill">After Effects</div>
-        <div class="skill">Topaz Video AI</div>
-        <div class="skill">Motion Graphics</div>
-        <div class="skill">Color Grading</div>
-        <div class="skill">Anime / AMV</div>
-        <div class="skill">TikTok & Reels</div>
+
+        <div class="skill liquid">After Effects</div>
+        <div class="skill liquid">Topaz Video AI</div>
+        <div class="skill liquid">Motion Graphics</div>
+        <div class="skill liquid">Color Grading</div>
+        <div class="skill liquid">Anime / AMV</div>
+        <div class="skill liquid">TikTok & Reels</div>
+
       </div>
+
     </div>
   </section>
 
   <section id="contact">
     <div class="container">
-      <div class="contact">
-        <h2>Let’s Work Together</h2>
-        <p>Available for TikTok edits, anime edits, cinematic reels, intros, and motion-graphics projects.</p>
-        <p>📱 TikTok: @yourusername</p>
-        <p>📸 Instagram: @yourusername</p>
-        <p>💬 Discord: yourdiscord</p>
-        <p>✉️ Email: your@email.com</p>
+
+      <div class="contact-card liquid"><h2>Let’s Work Together</h2>
+
+        <p>
+          Available for TikTok edits, anime edits, cinematic reels,
+          intros, and motion-graphics projects.
+        </p>
+
+        <div class="socials">
+
+          <a class="social liquid"
+             href="https://www.tiktok.com/@clizzy.aep_"
+             target="_blank">
+             TikTok · @clizzy.aep_
+          </a>
+
+          <a class="social liquid"
+             href="https://www.instagram.com/clizzyaep"
+             target="_blank">
+             Instagram · @clizzyaep
+          </a>
+
+          <a class="social liquid"
+             href="https://wa.me/2349064756319"
+             target="_blank">
+             WhatsApp · 09064756319
+          </a>
+
+        </div>
+
       </div>
+
     </div>
   </section>
 
   <footer>
-    © 2026 Clinton Edits — Apple-inspired motion portfolio built with GitHub Pages.
+    © 2026 Clinton Edits — Liquid Glass Apple-inspired motion portfolio.
   </footer>
 
 </body>

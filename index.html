@@ -1,87 +1,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinton Edits</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinton Edits | Portfolio</title>
+
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;}
-    body{
-      font-family:Arial,sans-serif;
-      background:#0b0b0f;
-      color:white;
-      text-align:center;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .hero{
-      height:100vh;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      padding:20px;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+      background: #f5f7fb;
+      color: #111827;
+      overflow-x: hidden;
     }
-    h1{
-      font-size:72px;
-      color:#a855f7;
-      text-shadow:0 0 25px #a855f7;
-      margin-bottom:10px;
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      z-index: 1000;
     }
-    .subtitle{
-      font-size:22px;
-      color:#ddd;
-      margin-bottom:30px;
+
+    nav h1 {
+      color: #2563eb;
+      font-size: 22px;
     }
-    .btn{
-      background:#a855f7;
-      color:white;
-      padding:15px 35px;
-      border-radius:12px;
-      text-decoration:none;
-      font-weight:bold;
+
+    nav a {
+      text-decoration: none;
+      color: #374151;
+      margin-left: 24px;
+      font-weight: 500;
     }
-    section{padding:70px 20px;}
-    .card{
-      background:#151520;
-      padding:25px;
-      margin:15px auto;
-      border-radius:18px;
-      max-width:500px;
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 20px 80px;
+      background: radial-gradient(circle at top, #dbeafe 0%, #f5f7fb 55%, #eef4ff 100%);
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      background: rgba(37, 99, 235, 0.12);
+      border-radius: 50%;
+      filter: blur(90px);
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 40px rgba(37,99,235,0.18);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: clamp(48px, 8vw, 84px);
+      line-height: 1;
+      margin-bottom: 16px;
+      color: #0f172a;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #475569;
+      max-width: 720px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(37,99,235,0.3);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #64748b;
+      max-width: 720px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+    .about-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: 0 20px 45px rgba(15,23,42,0.08);
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    /* VIDEO GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .video-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(15,23,42,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 52px rgba(15,23,42,0.12);
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;background: #0f172a;
+      display: block;
+    }
+
+    .video-content {
+      padding: 22px;
+    }
+
+    .video-content h3 {
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .video-content p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .skill {
+      background: rgba(255,255,255,0.92);
+      padding: 26px 20px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.06);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      border-radius: 34px;
+      padding: 56px 28px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(37,99,235,0.22);
+    }
+
+    .contact h2 {
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 48px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      nav a {
+        margin-left: 14px;
+        font-size: 14px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .about-card {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="hero">
+  <nav>
     <h1>CLINTON EDITS</h1>
-    <p class="subtitle">TikTok • Anime • Cinematic • Motion Graphics Editor</p>
-    <a href="#services" class="btn">View My Work</a>
-  </div>
-
-  <section id="services">
-    <h2>What I Do</h2>
-
-    <div class="card">
-      <h3>TikTok / Reels Editing</h3>
-      <p>High-retention short-form edits with beat sync, captions, transitions, and cinematic motion blur.</p>
+    <div>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </div>
+  </nav>
 
-    <div class="card">
-      <h3>Anime / AMV Editing</h3>
-      <p>Velocity edits, Twixtor effects, impact shakes, and cinematic anime sequences.</p>
+  <section class="hero">
+    <img src="profile.jpg" alt="Clinton profile">
+    <h2>Cinematic TikTok<br>& Motion Editor</h2>
+    <p>
+      Professional short-form editor creating high-retention TikTok, anime, cinematic,
+      and motion-graphics content with an Apple-inspired visual style and smooth storytelling.
+    </p>
+    <a href="#work" class="btn">View My Work</a>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">
+        A modern editing portfolio inspired by Apple Motion, Framer, and cinematic creator websites.
+      </p>
+
+      <div class="about-card">
+        I’m <strong>Clinton</strong>, a TikTok and cinematic video editor from Nigeria focused on
+        anime edits, velocity editing, motion graphics, color grading, and premium short-form content.
+        I use <strong>After Effects, Topaz Video AI, and professional motion workflows</strong> to create
+        clean, engaging, and visually polished videos optimized for watch time and social-media performance.
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h3>Motion Graphics</h3>
-      <p>After Effects text animation, intro sequences, and professional social media graphics.</p>
+  <section id="work">
+    <div class="container">
+      <h2 class="section-title">Featured Edits</h2>
+      <p class="section-subtitle">
+        Upload your MP4 edits into the repository and they will appear here as playable previews.
+      </p>
+
+      <div class="grid">
+
+        <div class="video-card">
+          <video controls poster="thumb1.jpg">
+            <source src="edit1.mp4" type="video/mp4">
+          </video>
+          <div class="video-content">
+            <h3>JJK Velocity Edit</h3>
+            <p>High-energy anime edit with cinematic transitions, velocity, motion blur, and beat-synced impacts.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <video controls poster="thumb2.jpg">
+            <source src="edit2.mp4" type="video/mp4">
+          </video>
+          <div class="video-content">
+            <h3>Cinematic TikTok Edit</h3>
+            <p>Smooth cinematic storytelling with color grading, soft motion, and premium short-form pacing.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <video controls poster="thumb3.jpg">
+            <source src="edit3.mp4" type="video/mp4">
+          </video>
+          <div class="video-content">
+            <h3>Motion Graphics Showcase</h3><p>Apple-style typography, glowing transitions, clean UI motion, and modern visual effects built in After Effects.</p>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Contact</h2>
-    <p>TikTok: @clintonedits</p>
-    <p>Instagram: @clintonedits</p>
-    <p>Discord: clinton.edits</p>
+    <div class="container">
+      <h2 class="section-title">Creative Stack</h2>
+      <p class="section-subtitle">
+        Tools and workflows I use to create professional TikTok and cinematic edits.
+      </p>
+
+      <div class="skills">
+        <div class="skill">After Effects</div>
+        <div class="skill">Topaz Video AI</div>
+        <div class="skill">Motion Graphics</div>
+        <div class="skill">Color Grading</div>
+        <div class="skill">Anime / AMV</div>
+        <div class="skill">TikTok & Reels</div>
+      </div>
+    </div>
   </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact">
+        <h2>Let’s Work Together</h2>
+        <p>Available for TikTok edits, anime edits, cinematic reels, intros, and motion-graphics projects.</p>
+        <p>📱 TikTok: @yourusername</p>
+        <p>📸 Instagram: @yourusername</p>
+        <p>💬 Discord: yourdiscord</p>
+        <p>✉️ Email: your@email.com</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Clinton Edits — Apple-inspired motion portfolio built with GitHub Pages.
+  </footer>
 
 </body>
 </html>

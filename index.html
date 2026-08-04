@@ -68,8 +68,19 @@
 .liquid::before{
   content:"";
   position:absolute;
-  inset:-20%;
+  inset:0;
   border-radius:inherit;
+
+  background:linear-gradient(
+    180deg,
+    rgba(255,255,255,0.78) 0%,
+    rgba(255,255,255,0.22) 22%,
+    rgba(255,255,255,0.08) 60%,
+    rgba(147,197,253,0.10) 100%
+  );
+
+  pointer-events:none;
+}
 
   background:
     radial-gradient(circle at 20% 30%,
@@ -93,31 +104,7 @@
   pointer-events:none;
   opacity:0.95;
 }
- @keyframes liquidSwim{
-  0%{
-    background-position:0% 50%;
-    transform:translateX(0) translateY(0) rotate(0deg);
-  }
 
-  25%{
-    background-position:40% 60%;
-    transform:translateX(6px) translateY(-4px) rotate(0.4deg);
-  }
-
-  50%{
-    background-position:100% 50%;
-    transform:translateX(-5px) translateY(3px) rotate(-0.5deg);
-  }
-
-  75%{
-    background-position:60% 40%;
-    transform:translateX(4px) translateY(-2px) rotate(0.3deg);
-  }
-
-  100%{
-    background-position:0% 50%;
-    transform:translateX(0) translateY(0) rotate(0deg);
-  }
 }     pointer-events:none;
     }
 
